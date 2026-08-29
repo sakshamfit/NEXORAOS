@@ -143,3 +143,67 @@ body.landing-body { background: var(--paper); color: var(--ink); font-family: va
   .hero-message, .hero-product, .hero-stats, .hero-console, .product-float-a, .product-float-b, .console-health, .console-bars i, .orbit-core, .orbit-dot, .live-dot, .pulse-sync i, .map-status i, .activity-live i, .reveal.visible { animation: none !important; }
   .platform-dashboard, .pulse-panel, .landing-button, .feature-item, .workflow-card, .price-card, .workflow-pill { transition: none !important; }
 }
+
+/* Color direction: high-contrast navy, electric lime, warm coral, and soft utility tones. */
+:root {
+  --paper: #fbfaf4;
+  --ink: #111923;
+  --soft-ink: #66727a;
+  --line: #dfe5df;
+  --dark: #101923;
+  --dark-soft: #1b2440;
+  --green: #d5f66c;
+  --green-muted: #8ba948;
+  --coral: #ff755f;
+  --blue: #a9dcff;
+}
+
+.landing-body { background: var(--paper); }
+.landing-body em { color: var(--coral); }
+.landing-announcement { background: var(--green); }
+.landing-header { background: rgba(251,250,244,.92); border-bottom-color: #dfe5df; }
+.landing-mark { background: var(--dark); }
+.landing-nav a:hover, .landing-signin:hover { color: var(--coral); }
+.hero-message h1 em { background: linear-gradient(90deg, var(--coral), #ff9a68); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.hero-product { background: linear-gradient(140deg, #e4f5d1 0%, #dff3e9 47%, #dfedff 100%); border-color: #d1e4d2; }
+.hero-product::after { background: radial-gradient(circle, rgba(213,246,108,.36), rgba(169,220,255,.08) 45%, transparent 72%); }
+.product-stamp { color: #4b725d; }
+.hero-console { border-color: #d7e5dc; box-shadow: 0 21px 42px rgba(31,65,49,.16); }
+.console-mark { background: var(--dark); color: var(--green); }
+.console-card-label .green-mark, .dash-live, .console-score span, .console-legend span { color: #4a9c68; }
+.console-bars i:nth-child(4), .console-bars i:nth-child(9) { background: var(--coral); }
+.product-float { box-shadow: 0 12px 26px rgba(35,62,53,.14); }
+.float-spark { background: #fff0d7; color: var(--coral); }
+.hero-stats strong { color: var(--dark); }
+.hero-stats > div:nth-child(2) strong { color: #e26a54; }.hero-stats > div:nth-child(3) strong { color: #3b9cca; }.hero-stats > div:nth-child(4) strong { color: #7f70d7; }
+.landing-marquee { background: linear-gradient(90deg, #101923 0%, #152c2c 50%, #101923 100%); }
+.landing-section-intro h2 em, .faq-side h2 em { background: linear-gradient(90deg, var(--coral), #ffad68); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.platform-dashboard { border-color: #d6e1d7; box-shadow: 0 20px 50px rgba(40,63,45,.1); }
+.platform-metrics > div:nth-child(2) strong { color: #e5745d; }.platform-metrics > div:nth-child(3) strong { color: #388ebc; }.platform-metrics > div:nth-child(4) strong { color: #7568bf; }
+.channel-icon.orange { background: #ffe1d8; color: #d8674e; }.channel-icon.blue { background: #dceeff; color: #3f91bf; }.channel-icon.purple { background: #e8e2ff; color: #7569bd; }
+.live-section { background: linear-gradient(135deg, #101923 0%, #101f28 58%, #142b2b 100%); }
+.live-section::after { border-color: rgba(213,246,108,.18); }
+.live-copy h2 em, .waitlist-layout h2 em, .pricing-section h2 em { background: linear-gradient(90deg, var(--green), #9effae); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.live-list > div > span { color: var(--green); }
+.pulse-panel { border: 1px solid #d4e0d6; }
+.pulse-tabs .tracker-tab.active { box-shadow: 0 3px 9px rgba(47,87,62,.14); }
+.pulse-tabs .tracker-tab.active span { color: #4a9c68; }
+.map-marker.marker-two::before { background: var(--coral); }
+.workflow-section { background: #fbfaf4; }
+.hotel-visual { background: #e1f4d4; }.restaurant-visual { background: #ffe7d8; }.school-visual { background: #deefff; }.gym-visual { background: #eae2ff; }
+.workflow-card h3 em { background: linear-gradient(90deg, var(--coral), #ffad68); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.workflow-pill { box-shadow: 0 6px 14px rgba(52,77,58,.08); }
+.table { border-color: #e6aa8f; color: #c66750; }.school-board small { color: #4189b8; }.orbit-core { color: var(--green); }
+.pricing-section { background: linear-gradient(135deg, #101923 0%, #1d233d 100%); }
+.price-card.featured { background: linear-gradient(150deg, #293d35 0%, #254536 100%); border-color: #718f60; }
+.price-badge { background: var(--green); }
+.price-card:nth-child(1) .landing-button-outline:hover, .price-card:nth-child(3) .landing-button-outline:hover { background: var(--coral); border-color: var(--coral); color: var(--dark); }
+.waitlist-section { background: linear-gradient(125deg, #1b2440 0%, #172c34 58%, #1f3a33 100%); }
+.waitlist-section::after { border-color: rgba(213,246,108,.2); }
+.waitlist-form { box-shadow: 0 18px 40px rgba(0,0,0,.18); }
+.landing-footer { background: #0b121a; }
+.landing-toast { background: var(--green); }
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-message, .hero-product, .hero-stats, .hero-console, .product-float-a, .product-float-b, .console-health, .console-bars i, .orbit-core, .orbit-dot, .live-dot, .pulse-sync i, .map-status i, .activity-live i, .reveal.visible { animation: none !important; }
+}
