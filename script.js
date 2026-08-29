@@ -159,15 +159,37 @@ function showToast(message) {
   showToast.timeout = window.setTimeout(() => toast.classList.remove('show'), 4000);
 }
 
+const inquiryPhone = '918604683669';
+
+function createInquiryMessage(form) {
+  const data = new FormData(form);
+  const value = (name, fallback = 'Not provided') => String(data.get(name) || fallback).trim();
+  const page = document.title.split('|')[0].trim() || 'NEXORA OS website';
+  return [
+    'Hello NEXORA OS, I have a new inquiry.',
+    '',
+    `Source: ${page}`,
+    `Name: ${value('name')}`,
+    `Email: ${value('email')}`,
+    `Company / organization: ${value('company')}`,
+    `Business type: ${value('type')}`,
+    `Message: ${value('message')}`
+  ].join('\\n');
+}
+
 qa('[data-demo-form]').forEach((form) => {
   form.addEventListener('submit', (event) => {
     event.preventDefault();
     const email = q('input[type="email"]', form)?.value.trim();
     if (!email) return;
     const message = q('[data-form-message]', form);
-    if (message) message.textContent = `Thanks — we'll send a walkthrough to ${email}.`;
+    const inquiry = createInquiryMessage(form);
+    const whatsappUrl = `https://wa.me/${inquiryPhone}?text=${encodeURIComponent(inquiry)}`;
+    if (message) message.textContent = 'Opening WhatsApp with your inquiry...';
     form.reset();
-    showToast('Your walkthrough request is on its way.');
+    showToast('Opening WhatsApp — press Send to deliver your inquiry.');
+    const popup = window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+    if (!popup) window.location.assign(whatsappUrl);
   });
 });
 
