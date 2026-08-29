@@ -1,9 +1,7 @@
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 
 
-class NoCacheHandler(SimpleHTTPRequestHandler):
-    """Static preview handler that never returns a cache-only 304 response."""
-
+class PreviewHandler(SimpleHTTPRequestHandler):
     def send_head(self):
         if "If-Modified-Since" in self.headers:
             del self.headers["If-Modified-Since"]
@@ -17,6 +15,6 @@ class NoCacheHandler(SimpleHTTPRequestHandler):
 
 
 if __name__ == "__main__":
-    server = ThreadingHTTPServer(("0.0.0.0", 4173), NoCacheHandler)
+    server = ThreadingHTTPServer(("0.0.0.0", 4173), PreviewHandler)
     print("NEXORA OS preview running on 0.0.0.0:4173", flush=True)
     server.serve_forever()
