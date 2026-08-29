@@ -1,4 +1,4 @@
-const venueData = {
+const trackerData = {
   hotel: {
     heading: "Guest movement",
     count: "186",
@@ -10,7 +10,6 @@ const venueData = {
     dwell: "18",
     dwellSub: "Across all zones",
     mapStatus: "Live floor plan",
-    tabCount: "186",
     activity: [
       ["AS", "Aarav checked in", "Lobby · Room 402", "2 min ago"],
       ["RK", "A service moment opened", "Pool deck · Table 03", "4 min ago"],
@@ -28,7 +27,6 @@ const venueData = {
     dwell: "46",
     dwellSub: "Average table time",
     mapStatus: "Live floor plan",
-    tabCount: "42",
     activity: [
       ["JM", "Table 08 was seated", "Main dining · 4 guests", "1 min ago"],
       ["RK", "Order ready for pickup", "Kitchen pass · Order 421", "3 min ago"],
@@ -46,29 +44,54 @@ const venueData = {
     dwell: "32",
     dwellSub: "Average zone time",
     mapStatus: "Live campus map",
-    tabCount: "1,248",
     activity: [
       ["RS", "Riya entered the library", "North wing · Grade 8", "1 min ago"],
       ["TR", "Bus route 2 arrived", "East gate · 28 students", "4 min ago"],
       ["MK", "Attendance was completed", "Science block · Grade 10", "8 min ago"]
     ]
+  },
+  gym: {
+    heading: "Member movement",
+    count: "74",
+    countLabel: "MEMBERS ACTIVE",
+    countSub: "+9% from yesterday",
+    moments: "16",
+    momentsLabel: "COACH MOMENTS",
+    momentsSub: "2 need attention",
+    dwell: "54",
+    dwellSub: "Average visit time",
+    mapStatus: "Live gym floor",
+    activity: [
+      ["NV", "Neha started a workout", "Strength zone · Member 204", "1 min ago"],
+      ["DA", "Coach check-in completed", "Studio 2 · Small group", "5 min ago"],
+      ["SK", "New member toured the gym", "Welcome desk", "9 min ago"]
+    ]
+  },
+  social: {
+    heading: "Community movement",
+    count: "3,842",
+    countLabel: "PEOPLE ENGAGED",
+    countSub: "+18% from yesterday",
+    moments: "29",
+    momentsLabel: "CONVERSATIONS",
+    momentsSub: "6 need attention",
+    dwell: "11",
+    dwellSub: "Average reply time",
+    mapStatus: "Live community view",
+    activity: [
+      ["PM", "A new mention needs a reply", "Instagram · @pavani", "1 min ago"],
+      ["KT", "Campaign crossed 10k reach", "Summer launch · 10,240", "6 min ago"],
+      ["VS", "Sentiment improved", "Weekly community pulse", "12 min ago"]
+    ]
   }
 };
 
-const activityFeed = document.querySelector('#activity-feed');
-const trackerHeading = document.querySelector('#tracker-heading');
-const activeCount = document.querySelector('#active-count');
-const metricLabelOne = document.querySelector('#metric-label-one');
-const metricSubOne = document.querySelector('#metric-sub-one');
-const momentCount = document.querySelector('#moment-count');
-const metricLabelTwo = document.querySelector('#metric-label-two');
-const metricSubTwo = document.querySelector('#metric-sub-two');
-const dwellTime = document.querySelector('#dwell-time');
-const metricSubThree = document.querySelector('#metric-sub-three');
-const mapStatus = document.querySelector('#map-status');
+const q = (selector, scope = document) => scope.querySelector(selector);
+const qa = (selector, scope = document) => [...scope.querySelectorAll(selector)];
 
-function renderActivity(items) {
-  activityFeed.innerHTML = items.map(([initials, title, detail, time]) => `
+function renderActivity(items, feed) {
+  if (!feed) return;
+  feed.innerHTML = items.map(([initials, title, detail, time]) => `
     <div class="activity-item">
       <span class="activity-avatar">${initials}</span>
       <div><strong>${title}</strong><small>${detail}</small></div>
@@ -77,72 +100,83 @@ function renderActivity(items) {
   `).join('');
 }
 
-function setVenue(venue) {
-  const data = venueData[venue];
-  if (!data) return;
-  trackerHeading.textContent = data.heading;
-  activeCount.textContent = data.count;
-  metricLabelOne.textContent = data.countLabel;
-  metricSubOne.textContent = data.countSub;
-  momentCount.textContent = data.moments;
-  metricLabelTwo.textContent = data.momentsLabel;
-  metricSubTwo.textContent = data.momentsSub;
-  dwellTime.innerHTML = `${data.dwell}<small> min</small>`;
-  metricSubThree.textContent = data.dwellSub;
-  mapStatus.textContent = data.mapStatus;
-  renderActivity(data.activity);
-  document.querySelectorAll('.venue-tab').forEach((tab) => {
+function setTrackerVenue(venue, app) {
+  const data = trackerData[venue];
+  if (!data || !app) return;
+  const setText = (selector, value) => { const element = q(selector, app); if (element) element.textContent = value; };
+  setText('[data-tracker-heading]', data.heading);
+  setText('[data-tracker-count]', data.count);
+  setText('[data-tracker-count-label]', data.countLabel);
+  setText('[data-tracker-count-sub]', data.countSub);
+  setText('[data-tracker-moments]', data.moments);
+  setText('[data-tracker-moments-label]', data.momentsLabel);
+  setText('[data-tracker-moments-sub]', data.momentsSub);
+  const dwell = q('[data-tracker-dwell]', app);
+  if (dwell) dwell.innerHTML = `${data.dwell}<small> min</small>`;
+  setText('[data-tracker-dwell-sub]', data.dwellSub);
+  setText('[data-map-status]', data.mapStatus);
+  renderActivity(data.activity, q('[data-activity-feed]', app));
+  qa('.tracker-tab', app).forEach((tab) => {
     const active = tab.dataset.venue === venue;
     tab.classList.toggle('active', active);
     tab.setAttribute('aria-selected', String(active));
-    if (active) tab.querySelector('span').textContent = data.tabCount;
+    if (active && q('span', tab)) q('span', tab).textContent = data.count;
   });
 }
 
-document.querySelectorAll('.venue-tab').forEach((tab) => {
-  tab.addEventListener('click', () => setVenue(tab.dataset.venue));
+qa('[data-tracker]').forEach((app) => {
+  const defaultVenue = app.dataset.tracker || 'hotel';
+  setTrackerVenue(defaultVenue, app);
+  qa('.tracker-tab', app).forEach((tab) => tab.addEventListener('click', () => setTrackerVenue(tab.dataset.venue, app)));
 });
 
-renderActivity(venueData.hotel.activity);
-
-function updateSyncTime() {
-  const sync = document.querySelector('#last-sync');
-  if (sync) sync.textContent = 'Synced just now';
-}
-setInterval(updateSyncTime, 30000);
-
-const menuToggle = document.querySelector('.menu-toggle');
-const mobileMenu = document.querySelector('#mobile-menu');
-menuToggle?.addEventListener('click', () => {
-  const open = mobileMenu.classList.toggle('open');
-  menuToggle.setAttribute('aria-expanded', String(open));
+qa('[data-mobile-toggle]').forEach((toggle) => {
+  const target = q(`#${toggle.getAttribute('aria-controls')}`);
+  toggle.addEventListener('click', () => {
+    const open = target?.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', String(open));
+  });
+  qa('a', target).forEach((link) => link.addEventListener('click', () => {
+    target.classList.remove('open');
+    toggle.setAttribute('aria-expanded', 'false');
+  }));
 });
-document.querySelectorAll('.mobile-menu a').forEach((link) => {
-  link.addEventListener('click', () => {
-    mobileMenu.classList.remove('open');
-    menuToggle?.setAttribute('aria-expanded', 'false');
+
+qa('.faq-question').forEach((question) => {
+  question.addEventListener('click', () => {
+    const item = question.closest('.faq-item');
+    const open = item.classList.toggle('open');
+    question.setAttribute('aria-expanded', String(open));
   });
 });
 
-const form = document.querySelector('#demo-form');
-const formSuccess = document.querySelector('#form-success');
-const toast = document.querySelector('#toast');
-form?.addEventListener('submit', (event) => {
-  event.preventDefault();
-  const email = document.querySelector('#work-email').value.trim();
-  if (!email) return;
-  formSuccess.textContent = `Thanks — we'll send a walkthrough to ${email}.`;
-  form.reset();
+function showToast(message) {
+  const toast = q('#toast');
+  if (!toast) return;
+  toast.textContent = message;
   toast.classList.add('show');
-  window.setTimeout(() => toast.classList.remove('show'), 4000);
+  window.clearTimeout(showToast.timeout);
+  showToast.timeout = window.setTimeout(() => toast.classList.remove('show'), 4000);
+}
+
+qa('[data-demo-form]').forEach((form) => {
+  form.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const email = q('input[type="email"]', form)?.value.trim();
+    if (!email) return;
+    const message = q('[data-form-message]', form);
+    if (message) message.textContent = `Thanks — we'll send a walkthrough to ${email}.`;
+    form.reset();
+    showToast('Your walkthrough request is on its way.');
+  });
 });
 
-const revealObserver = new IntersectionObserver((entries) => {
+const revealObserver = 'IntersectionObserver' in window ? new IntersectionObserver((entries) => {
   entries.forEach((entry) => {
     if (entry.isIntersecting) {
       entry.target.classList.add('visible');
       revealObserver.unobserve(entry.target);
     }
   });
-}, { threshold: 0.12 });
-document.querySelectorAll('.reveal').forEach((element) => revealObserver.observe(element));
+}, { threshold: 0.12 }) : null;
+qa('.reveal').forEach((element) => revealObserver ? revealObserver.observe(element) : element.classList.add('visible'));
