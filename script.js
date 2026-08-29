@@ -180,3 +180,20 @@ const revealObserver = 'IntersectionObserver' in window ? new IntersectionObserv
   });
 }, { threshold: 0.12 }) : null;
 qa('.reveal').forEach((element) => revealObserver ? revealObserver.observe(element) : element.classList.add('visible'));
+
+// Small pointer parallax gives the dashboard surfaces a tactile, product-like feel.
+const motionPreference = window.matchMedia('(prefers-reduced-motion: no-preference) and (pointer: fine)');
+if (motionPreference.matches) {
+  qa('.hero-product, .platform-dashboard, .pulse-panel').forEach((surface) => {
+    surface.addEventListener('pointermove', (event) => {
+      const rect = surface.getBoundingClientRect();
+      const x = (event.clientX - rect.left) / rect.width - 0.5;
+      const y = (event.clientY - rect.top) / rect.height - 0.5;
+      const depth = surface.classList.contains('hero-product') ? 5 : 2.5;
+      surface.style.transform = `translate3d(${x * depth}px, ${y * depth}px, 0)`;
+    });
+    surface.addEventListener('pointerleave', () => {
+      surface.style.removeProperty('transform');
+    });
+  });
+}

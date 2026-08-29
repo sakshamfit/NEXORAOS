@@ -91,3 +91,55 @@ body.landing-body { background: var(--paper); color: var(--ink); font-family: va
   .landing-container { width: min(100% - 40px, 550px); }.landing-announcement { font-size: 8px; min-height: 30px; }.landing-announcement a { display: none; }.header-inner { height: 68px; }.landing-hero { padding-top: 72px; }.hero-layout { display: block; min-height: 0; }.hero-message h1 { font-size: clamp(44px, 11vw, 61px); }.hero-message > p { font-size: 13px; }.hero-product { margin: 54px auto 0; min-height: 417px; width: min(100%, 550px); }.hero-product::before { height: 450px; width: 450px; }.hero-console { top: 49px; width: calc(100% - 24px); }.product-float-a { right: -4px; top: 7px; }.product-float-b { bottom: 4px; left: -4px; }.hero-stats { gap: 0; grid-template-columns: repeat(2,1fr); margin-top: 48px; }.hero-stats > div { min-height: 74px; padding: 13px 12px; }.hero-stats > div:nth-child(2) { border-right: 0; }.hero-stats > div:nth-child(3), .hero-stats > div:nth-child(4) { border-top: 1px solid var(--line); }.hero-stats > div:nth-child(3) { padding-left: 0; }.hero-stats strong { font-size: 20px; }.hero-stats span { font-size: 8px; }.landing-marquee > div { gap: 20px; }.landing-section { padding: 82px 0; }.landing-section-intro { align-items: flex-start; flex-direction: column; gap: 19px; margin-bottom: 33px; }.landing-section-intro h2 { font-size: 40px; }.landing-section-intro > p { font-size: 12px; }.platform-dash-head { padding: 17px 15px; }.platform-metrics { grid-template-columns: repeat(2,1fr); padding: 0 15px; }.platform-metrics > div, .platform-metrics > div:first-child { border-bottom: 1px solid #e6ebe3; padding: 15px 10px; }.platform-metrics > div:nth-child(2) { border-right: 0; }.platform-metrics > div:nth-child(3), .platform-metrics > div:nth-child(4) { border-bottom: 0; }.platform-metrics > div:nth-child(3) { padding-left: 0; }.platform-dash-body { grid-template-columns: 1fr; padding: 20px 15px 22px; }.channel-card { border-left: 0; border-top: 1px solid #e6ebe3; padding-left: 0; padding-top: 20px; }.live-layout { display: block; }.live-copy h2 { font-size: 40px; }.live-copy > p { font-size: 12px; }.pulse-panel { margin-top: 50px; padding: 17px 15px 15px; }.pulse-tabs { gap: 1px; }.pulse-tabs .tracker-tab { font-size: 8px; padding: 9px 2px; }.pulse-tabs .tracker-tab span { display: none; }.pulse-metrics > div { padding: 0 8px; }.pulse-metrics strong { font-size: 21px; }.pulse-metrics > div > small { font-size: 7px; }.pulse-content { grid-template-columns: 1fr; }.pulse-map { height: 255px; }.workflow-grid { grid-template-columns: 1fr; gap: 32px; }.workflow-card { border-top: 1px solid #cfd5cc; }.workflow-visual { height: 185px; }.pricing-section .landing-section-intro { align-items: center; text-align: center; }.pricing-grid { grid-template-columns: 1fr; }.price-card { min-height: 0; }.faq-layout { display: block; }.faq-side { margin-bottom: 42px; }.faq-side h2 { font-size: 40px; }.waitlist-section { padding: 78px 0; }.waitlist-layout { display: block; }.waitlist-layout h2 { font-size: 43px; }.waitlist-form { margin-top: 45px; padding: 21px; }.footer-main { align-items: flex-start; flex-direction: column; gap: 20px; }.footer-main > p { margin: 0; }.footer-main nav { flex-wrap: wrap; gap: 14px 21px; margin: 8px 0 0; }.footer-legal { flex-direction: column; gap: 12px; line-height: 1.5; }.footer-legal b { margin-left: 0; }.console-footer { padding-left: 14px; padding-right: 14px; }.console-team { display: none; }.console-health { width: 100%; }.console-date { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; }.landing-marquee > div, .map-marker { animation: none; }.landing-button { transition: none; } }
+
+/* Motion layer — purposeful movement that keeps the interface feeling alive. */
+.landing-body { overflow-x: hidden; }
+.hero-message, .hero-product { animation: heroEnter .8s cubic-bezier(.2,.8,.2,1) both; }
+.hero-product { animation-delay: .12s; }
+.hero-stats { animation: heroStats .7s .28s cubic-bezier(.2,.8,.2,1) both; }
+.hero-product::after { background: radial-gradient(circle, rgba(200,242,116,.22), transparent 68%); content: ""; height: 230px; left: 50%; opacity: .55; pointer-events: none; position: absolute; top: 45%; transform: translate(-50%,-50%); width: 230px; }
+.hero-product { perspective: 1000px; transform-style: preserve-3d; will-change: transform; transition: transform .35s cubic-bezier(.2,.8,.2,1); }
+.hero-console { animation: consoleEnter .9s .12s cubic-bezier(.2,.8,.2,1) both, consoleFloat 8s 1.2s ease-in-out infinite; }
+.product-float-a { animation: floatIn .7s .75s both, floatA 5.5s 1.5s ease-in-out infinite; }
+.product-float-b { animation: floatIn .7s .95s both, floatB 6s 1.7s ease-in-out infinite; }
+.console-health { animation: healthPulse 3.5s ease-in-out infinite; }
+.console-bars i { animation: barRise .9s cubic-bezier(.2,.8,.2,1) both; transform-origin: bottom; }
+.console-bars i:nth-child(1) { animation-delay: .35s; }.console-bars i:nth-child(2) { animation-delay: .4s; }.console-bars i:nth-child(3) { animation-delay: .45s; }.console-bars i:nth-child(4) { animation-delay: .5s; }.console-bars i:nth-child(5) { animation-delay: .55s; }.console-bars i:nth-child(6) { animation-delay: .6s; }.console-bars i:nth-child(7) { animation-delay: .65s; }.console-bars i:nth-child(8) { animation-delay: .7s; }.console-bars i:nth-child(9) { animation-delay: .75s; }.console-bars i:nth-child(10) { animation-delay: .8s; }
+.platform-dashboard, .pulse-panel { transition: transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .35s ease; will-change: transform; }
+.platform-dashboard:hover { box-shadow: 0 27px 65px rgba(28,49,35,.12); transform: translateY(-5px); }
+.platform-dashboard:hover .chart-bars i { animation: chartBreath 1.5s ease-in-out infinite alternate; }
+.chart-bars i:nth-child(2n) { animation-delay: .12s; }.chart-bars i:nth-child(3n) { animation-delay: .24s; }.chart-bars i:nth-child(4n) { animation-delay: .36s; }
+.landing-section-intro h2, .live-copy h2, .faq-side h2, .waitlist-layout h2 { text-wrap: balance; }
+.reveal.visible { animation: revealUp .72s cubic-bezier(.2,.75,.25,1) both; }
+.feature-item, .workflow-card, .price-card { transition: transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .35s ease, border-color .25s ease; }
+.feature-item:hover { box-shadow: 0 15px 32px rgba(22,42,29,.06); transform: translateY(-4px); z-index: 1; }
+.workflow-card:hover { transform: translateY(-7px); }.workflow-card:hover .workflow-visual { box-shadow: inset 0 0 0 1px rgba(255,255,255,.6); }.workflow-card:hover .workflow-pill { transform: translateY(-3px); }.workflow-pill { transition: transform .35s ease; }
+.price-card:hover { box-shadow: 0 20px 42px rgba(0,0,0,.17); transform: translateY(-5px); }.price-card.featured:hover { box-shadow: 0 22px 47px rgba(0,0,0,.28); }
+.table { transition: transform .35s ease; }.restaurant-visual:hover .table-a { transform: translate(-2px,-4px); }.restaurant-visual:hover .table-b { transform: translate(3px,-2px); }.restaurant-visual:hover .table-c { transform: translate(-2px,3px); }.restaurant-visual:hover .table-d { transform: translate(2px,3px); }
+.orbit-core { animation: coreGlow 3.3s ease-in-out infinite; }.orbit-dot { animation: orbitBlink 2.2s ease-in-out infinite; }.od-two { animation-delay: -.7s; }.od-three { animation-delay: -1.4s; }
+.live-dot, .pulse-sync i, .map-status i, .activity-live i { animation: statusBlink 2s ease-in-out infinite; }
+.landing-marquee > div { will-change: transform; }
+.faq-question:hover { color: #a65f4d; }.landing-faq .faq-question span { transition: transform .3s cubic-bezier(.2,.8,.2,1), color .2s ease; }
+.landing-button span, .workflow-head a, .workflow-link span { transition: transform .25s ease; }.landing-button:hover span, .workflow-head a:hover, .workflow-link:hover span { transform: translateX(3px); }
+@keyframes heroEnter { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes heroStats { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes consoleEnter { from { opacity: 0; transform: translateX(-50%) scale(.97); } to { opacity: 1; transform: translateX(-50%) scale(1); } }
+@keyframes consoleFloat { 0%,100% { margin-top: 0; } 50% { margin-top: -5px; } }
+@keyframes floatIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes floatA { 0%,100% { margin-top: 0; } 50% { margin-top: -7px; } }
+@keyframes floatB { 0%,100% { margin-bottom: 0; } 50% { margin-bottom: 6px; } }
+@keyframes barRise { from { opacity: .3; transform: scaleY(0); } to { opacity: 1; transform: scaleY(1); } }
+@keyframes chartBreath { from { transform: scaleY(.94); } to { transform: scaleY(1.045); } }
+@keyframes healthPulse { 0%,100% { box-shadow: 0 0 0 rgba(91,163,105,0); } 50% { box-shadow: 0 0 0 4px rgba(91,163,105,.08); } }
+@keyframes coreGlow { 0%,100% { box-shadow: 0 16px 35px rgba(0,0,0,.18); } 50% { box-shadow: 0 16px 38px rgba(200,242,116,.13); } }
+@keyframes orbitBlink { 0%,100% { opacity: .75; transform: scale(1); } 50% { opacity: 1; transform: scale(1.18); } }
+@keyframes statusBlink { 0%,100% { opacity: .5; } 50% { opacity: 1; } }
+@keyframes revealUp { from { opacity: .25; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+
+@media (max-width: 760px) {
+  .hero-message, .hero-product { animation-duration: .65s; }.hero-console { animation-name: consoleEnter; }.platform-dashboard:hover, .feature-item:hover, .workflow-card:hover, .price-card:hover { transform: none; }.product-float-a, .product-float-b { animation: none; }.landing-section-intro h2, .live-copy h2, .faq-side h2, .waitlist-layout h2 { text-wrap: wrap; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-message, .hero-product, .hero-stats, .hero-console, .product-float-a, .product-float-b, .console-health, .console-bars i, .orbit-core, .orbit-dot, .live-dot, .pulse-sync i, .map-status i, .activity-live i, .reveal.visible { animation: none !important; }
+  .platform-dashboard, .pulse-panel, .landing-button, .feature-item, .workflow-card, .price-card, .workflow-pill { transition: none !important; }
+}
